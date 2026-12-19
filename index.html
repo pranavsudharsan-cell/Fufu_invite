@@ -92,6 +92,10 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
   transform-origin:50% -6%;animation:swing 5.4s ease-in-out infinite alternate;opacity:.9;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);
   filter:drop-shadow(0 12px 14px rgba(91,59,31,.25))}
+#bgscene2{position:absolute;left:0;right:0;bottom:0;opacity:0;will-change:opacity}
+#bgscene2 img{display:block;width:94%;margin:0 auto;height:auto;transform:translateY(6%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 40%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 40%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
 .hero-cradle img{display:block;width:100%;height:auto}
 @keyframes swing{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
 @keyframes cradle-in{from{opacity:0}to{opacity:1}}
@@ -256,6 +260,7 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
   <div id="sun"></div>
   <svg id="hills" viewBox="0 0 500 150" preserveAspectRatio="none"><path d="M0 150 V80 C60 40 120 90 190 70 S330 30 400 70 S470 60 500 50 V150Z" fill="#8a6a3a" opacity=".28"/><path d="M0 150 V105 C80 80 150 120 240 100 S400 80 500 105 V150Z" fill="#6b4a2b" opacity=".35"/></svg>
   <div id="bgcradle"><div class="hero-cradle"><img src="images/cradle-swing.webp" alt=""></div></div>
+  <div id="bgscene2"><img src="images/scene2.webp" alt=""></div>
   <div id="petals"></div>
 </div>
 
@@ -378,6 +383,7 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
     sky.style.background='linear-gradient(to top,rgba('+c+',.7),rgba('+c+',.15) 70%,transparent)';
     var W=$('stage').clientWidth, H=innerHeight;
     var x=W*(.15+.7*t), y=H*(.62-Math.sin(t*Math.PI)*.5);
+    $('bgscene2').style.opacity=Math.max(0,Math.min(1,1-Math.abs(scrollY-innerHeight)/(innerHeight*.7)));
     $('bgcradle').style.opacity=Math.max(0,1-scrollY/(innerHeight*.75));
     sun.style.transform='translate3d('+x+'px,'+y+'px,0)';
   }
@@ -402,7 +408,7 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
     function go(i){i=Math.max(0,Math.min(sl.length-1,i));if(i===idx&&Math.abs(scrollY-sl[i].offsetTop)<4)return;
       idx=i;lock=true;scrollTo({top:sl[i].offsetTop,behavior:reduce?'auto':'smooth'});setTimeout(function(){lock=false;idx=nearest()},reduce?50:900)}
     /* a screen taller than the phone scrolls natively until its edge is reached */
-    function native(dir){var c=sl[idx],top=c.offsetTop,bot=top+c.offsetHeight-innerHeight;
+    function native(dir){idx=nearest();var c=sl[idx],top=c.offsetTop,bot=top+c.offsetHeight-innerHeight;
       if(c.offsetHeight<=innerHeight+2)return false;
       return dir>0?scrollY<bot-2:scrollY>top+2}
     function step(dir,e){if(root.classList.contains('locked'))return;
