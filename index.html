@@ -26,7 +26,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
 html.locked,html.locked body{overflow:hidden;height:100%}
-body{margin:0;color:var(--ink);font-family:var(--sc);font-size:17px;line-height:1.5;background:var(--sand);
+body{margin:0;color:var(--ink);font-family:var(--sc);font-size:17px;line-height:1.5;background:#f8eacf;
   background-image:radial-gradient(circle at 46px 46px,rgba(107,74,43,.16) 0 2px,transparent 2.5px),radial-gradient(circle at 0 0,rgba(107,74,43,.1) 0 2px,transparent 2.5px),radial-gradient(circle at 92px 92px,rgba(107,74,43,.1) 0 2px,transparent 2.5px);
   background-size:92px 92px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 p,h1,h2,h3{margin:0}h1,h2,h3{font-weight:400}
@@ -117,7 +117,7 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
 .ev-note{font-family:var(--serif);font-style:italic;font-size:1.1rem;margin-top:4px}
 .venue{font-size:1.5rem;font-weight:600;color:var(--maroon)}
 .addr{font-size:.9rem;line-height:1.7}
-.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .count b{display:block;font-family:var(--display);font-size:1.7rem;font-weight:500;line-height:1}
 .count span{font-size:.62rem;letter-spacing:.18em;color:var(--ink-2)}
 .family{list-style:none;margin:0;padding:0;font-size:1rem;line-height:2}
@@ -129,63 +129,23 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
 .rv.in{opacity:1;transform:none}
 
 /* gate */
-#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#gate{--AR:.5625;--SY:.504;--img:url(images/gate-door.webp);--G:calc(var(--cw) + 28px);--W:max(var(--G),calc(100svh * .506));--H:calc(var(--W) / var(--AR));
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f8eacf;transition:background .5s}
+#gate.open{background:transparent}
 #gate.gone{display:none}
+@media (min-aspect-ratio:3/5) and (min-width:480px){#gate{--AR:.8208;--SY:.623;--img:url(images/gate-door-wide.webp);--W:max(var(--G),calc(100svh * .8208 * .97))}}
+.gate-art{position:relative;width:var(--G);height:100svh}
 .doors{position:absolute;inset:0;display:flex;perspective:1500px;perspective-origin:50% 45%}
-.door{flex:1;position:relative;overflow:hidden;backface-visibility:hidden;transition:transform 1.9s var(--door),filter 1.9s;
-  background:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='520'><filter id='f' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.018 0.55' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 0.20  0 0 0 0 0.10  0 0 0 0 0.03  0 0 0 .8 -0.33'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>"),
-    linear-gradient(90deg,#94622f,#c9924f 22%,#b98444 70%,#8f5d2c);
-  filter:brightness(1.03) saturate(1.06);box-shadow:inset 0 0 40px rgba(70,36,8,.2)}
-.door::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,rgba(40,18,2,.16),transparent 26%,transparent 74%,rgba(40,18,2,.1)),linear-gradient(180deg,rgba(40,18,2,.16),transparent 12%,transparent 82%,rgba(40,18,2,.14))}
-.door.l{transform-origin:0 50%}.door.r{transform-origin:100% 50%}
-#gate.open .door.l{transform:rotateY(-108deg);filter:brightness(.45)}
-#gate.open .door.r{transform:rotateY(108deg);filter:brightness(.45)}
-.door.r .decor{transform:scaleX(-1)}
-.panes{position:absolute;inset:2.5svh 0 9svh 0;padding:0 7px 0 38px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);gap:7px}
-.door.r .panes{padding:0 38px 0 7px}
-.panes i{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#fdf3dc,#f6e5bf 70%,#eed8a8);
-  box-shadow:inset 0 0 0 2px rgba(105,62,22,.6),inset 3px 3px 7px rgba(90,52,16,.22),inset -2px -2px 5px rgba(255,255,255,.55),0 0 0 2px rgba(255,208,140,.22),0 2px 3px rgba(20,8,0,.55)}
-.panes i::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.55) 47%,rgba(255,255,255,.12) 53%,transparent 60%)}
-.decor{position:absolute;inset:0;pointer-events:none}
-.hinge{position:absolute;left:0;width:34px;height:8.5svh;border-radius:2px;
-  background:linear-gradient(90deg,#7c5412,#f3d27a 35%,#c8962e 60%,#6e4a0e);box-shadow:2px 2px 5px rgba(20,8,0,.6),inset 0 0 0 1px rgba(255,236,170,.5)}
-.hinge::before{content:"";position:absolute;inset:6px 0;background:radial-gradient(circle,#4a3008 0 2px,#e8c46a 2.5px 4px,transparent 4.5px) 50% 0/100% 22px repeat-y}
-.handle{position:absolute;right:14px;top:70svh;height:12svh;width:10px;border-radius:5px;
-  background:linear-gradient(90deg,#6e4a0e,#f6dc8a 40%,#b98622 70%,#5a3a08);box-shadow:3px 3px 6px rgba(20,8,0,.65)}
-.handle::before,.handle::after{content:"";position:absolute;left:-3px;width:16px;height:6px;border-radius:3px;background:linear-gradient(#f6dc8a,#9c6e18)}
-.handle::before{top:6px}.handle::after{bottom:6px}
-.lintel{position:absolute;left:0;right:0;top:0;height:3.2svh;z-index:4;pointer-events:none;transition:opacity .6s;
-  background:linear-gradient(180deg,#7a4d28,#b98650 60%,#8a5a30);box-shadow:0 4px 10px rgba(60,30,8,.35),inset 0 -2px 0 rgba(255,225,170,.4)}
-.vig{position:absolute;inset:0;z-index:4;pointer-events:none;transition:opacity .8s;background:radial-gradient(ellipse at 50% 46%,transparent 58%,rgba(60,30,8,.16))}
-#gate.open .lintel,#gate.open .vig{opacity:0}
-.pillar{position:absolute;left:0;top:14svh;bottom:6svh;width:32px;
-  background:linear-gradient(90deg,#7a4d24,#d29a5e 45%,#8f5e2e);box-shadow:3px 0 8px rgba(60,30,8,.3)}
-.pillar::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,.2) 0 2px,transparent 2px 16px)}
-.pillar::after{content:"";position:absolute;left:-4px;right:-4px;top:-10px;height:18px;background:linear-gradient(90deg,#7a4d24,#d6a266 50%,#7a4d24);border-radius:3px}
-.garland{position:absolute;left:0;top:0;width:min(50vw,190px);height:auto}
-.strand{position:absolute;top:-2svh;height:auto;transform-origin:50% 0;animation:strandsway 6s ease-in-out infinite alternate;
-  filter:drop-shadow(1px 3px 3px rgba(60,30,8,.4))}
-@keyframes strandsway{from{transform:rotate(-1.7deg)}to{transform:rotate(1.7deg)}}
-.prop{position:absolute;height:auto;filter:drop-shadow(0 7px 5px rgba(60,30,8,.4));pointer-events:none}
-.pots{position:absolute;left:0;bottom:5svh;width:min(46vw,190px);height:auto}
-.floor{position:absolute;left:0;right:0;bottom:0;height:7svh;background:
-  repeating-linear-gradient(90deg,rgba(60,30,8,.2) 0 1px,transparent 1px 46px),linear-gradient(#dba965,#a8763a);box-shadow:inset 0 4px 8px rgba(60,30,8,.3)}
-.seam{position:absolute;left:50%;top:0;bottom:0;width:12px;margin-left:-6px;z-index:2;transition:opacity .4s;
-  background:linear-gradient(90deg,#7a4d24,#c8935a 50%,#7a4d24);box-shadow:0 0 8px rgba(60,30,8,.35)}
-#gate.open .seam{opacity:0}
-.gate-face{position:relative;z-index:3;text-align:center;transition:opacity .5s,transform .8s var(--ease)}
-#gate.open .gate-face{opacity:0;transform:scale(.8)}
-#seal{display:block;margin:0 auto;width:min(38vw,150px);padding:0;border:0;background:none;cursor:pointer;
-  filter:drop-shadow(0 10px 16px rgba(40,10,20,.45));animation:pulse 2.6s ease-in-out infinite}
-#seal svg{display:block;width:100%;height:auto}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.gate-plaque{display:inline-block;margin-bottom:18px;padding:12px 26px 14px;border-radius:16px;background:rgba(251,243,224,.93);
-  box-shadow:0 6px 18px rgba(40,20,5,.3),inset 0 0 0 1px rgba(168,122,44,.55)}
-.gate-title{font-size:clamp(2rem,10vw,2.8rem);line-height:1.05}
-.gate-names{letter-spacing:.3em;margin-top:4px;font-size:.95rem}
-.gate-hint{display:inline-block;margin-top:16px;padding:6px 14px;border-radius:999px;background:rgba(251,243,224,.92);font-size:.82rem;letter-spacing:.24em;color:var(--ink)}
+.door{flex:1;background:#f8eacf var(--img) no-repeat;background-size:var(--W) auto;backface-visibility:hidden;transition:transform 1.9s var(--door),filter 1.9s}
+.door.l{background-position:calc((var(--G) - var(--W)) / 2) center;transform-origin:0 50%}
+.door.r{background-position:calc(var(--W) / -2) center;transform-origin:100% 50%}
+#gate.open .door.l{transform:rotateY(-108deg);filter:brightness(.55)}
+#gate.open .door.r{transform:rotateY(108deg);filter:brightness(.55)}
+#seal{position:absolute;left:50%;top:calc((100svh - var(--H)) / 2 + var(--H) * var(--SY));width:calc(var(--W) * .27);aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;border-radius:50%;background:none;cursor:pointer;
+  animation:sealglow 2.4s ease-out infinite;transition:opacity .3s}
+#seal:focus-visible{outline:3px solid #6a1d24;outline-offset:4px}
+#gate.open #seal{opacity:0;pointer-events:none;animation:none}
+@keyframes sealglow{0%{box-shadow:0 0 0 0 rgba(170,40,60,.5)}100%{box-shadow:0 0 0 20px rgba(170,40,60,0)}}
 #sound{display:none}
 /* scroll-changing backdrops */
 :root{--fw:calc(var(--cw) - 8px)}
@@ -226,6 +186,7 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
 .closing .count{margin-top:8px}
 .closing .count b{font-size:2.1rem}
 .closing .count span{font-size:.8rem;color:var(--ink)}
+@media (max-width:360px){.closing .count{gap:2px}.closing .count span{font-size:.72rem;letter-spacing:.08em}}
 .closing .rule{margin:8px auto}
 .closing .family{font-size:1.02rem;letter-spacing:.08em;line-height:1.75}
 .closing .seal-end{width:44px;height:44px;margin:2px auto}
@@ -352,15 +313,9 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
 </main>
 
 <div id="gate" role="dialog" aria-label="Sealed invitation">
-  <div class="doors" aria-hidden="true"><div class="door l"></div><div class="door r"></div><div class="seam"></div></div>
-  <div class="lintel"></div><div class="vig"></div>
-  <div class="gate-face">
-    <div class="gate-plaque">
-      <p class="gate-title display goldtxt">Naming Ceremony</p>
-      <p class="gate-names caps">Priya &amp; Pushkar</p>
-    </div>
-    <button type="button" id="seal" aria-label="Open the invitation"><svg viewBox="-70 -70 140 140"><use href="#seal-art" x="-70" y="-70" width="140" height="140"/></svg></button>
-    <p class="gate-hint caps">Tap the seal to open</p>
+  <div class="gate-art">
+    <div class="doors" aria-hidden="true"><div class="door l"></div><div class="door r"></div></div>
+    <button type="button" id="seal" aria-label="Open the invitation"></button>
   </div>
 </div>
 
@@ -368,22 +323,6 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
 (function(){
   var $=function(id){return document.getElementById(id)};
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* gate decor: panes, pillar, garlands, pots */
-  (function(){
-    var leaves='<svg class="garland" viewBox="0 0 160 190" aria-hidden="true"><defs><linearGradient id="lf1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f5a26"/><stop offset=".5" stop-color="#3f8a3a"/><stop offset="1" stop-color="#7fbf4f"/></linearGradient><linearGradient id="lf2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d7030"/><stop offset="1" stop-color="#9bd45c"/></linearGradient></defs>'+
-      '<path d="M-14 -6 C26 8 70 20 108 60 C60 44 22 34 -14 30Z" fill="url(#lf1)"/><path d="M-14 16 C34 24 80 46 116 96 C70 70 28 54 -14 46Z" fill="url(#lf2)"/><path d="M-14 38 C30 46 64 66 88 108 C54 86 26 74 -14 64Z" fill="url(#lf1)"/>'+
-      '<g fill="none" stroke="#174a1c" stroke-width=".8" opacity=".55"><path d="M-12 -2 C30 14 70 30 104 58"/><path d="M-12 22 C34 34 82 56 112 92"/><path d="M-12 44 C30 56 62 76 84 104"/></g></svg>';
-    var xs=[6,24,42,60,78,92],ws=[32,40,34,42,30,36],ex=[-8,6,-3,10,-6,4],strands='';
-    xs.forEach(function(x,i){strands+='<img class="strand" src="images/door/garland-'+(i%2?'b':'a')+'.webp" alt="" style="left:'+x+'%;width:'+ws[i]+'px;margin-top:'+ex[i]+'px;animation-delay:-'+(i*.9)+'s">'});
-    var garland=leaves+strands;
-    var propsL='<img class="prop" src="images/door/prop-left.webp" alt="" style="left:34px;bottom:5svh;width:min(25vw,104px)"><img class="prop" src="images/door/prop-lotus.webp" alt="" style="right:6px;bottom:3.6svh;width:min(23vw,96px)">';
-    var propsR='<img class="prop" src="images/door/prop-left.webp" alt="" style="right:34px;bottom:5svh;width:min(25vw,104px);transform:scaleX(-1)"><img class="prop" src="images/door/prop-lotus.webp" alt="" style="left:6px;bottom:3.6svh;width:min(23vw,96px);transform:scaleX(-1)">';
-    var panes='<div class="panes">'+new Array(11).join('<i></i>')+'</div>';
-    document.querySelectorAll('.door').forEach(function(d){
-      var pr=d.classList.contains('l')?propsL:propsR;
-      d.innerHTML=panes+'<div class="floor"></div><div class="decor"><div class="pillar"></div><i class="hinge" style="top:20svh"></i><i class="hinge" style="top:48svh"></i><i class="hinge" style="top:74svh"></i><i class="handle"></i>'+garland+'</div>'+pr;
-    });
-  })();
   var root=document.documentElement; root.classList.add('locked');
 
   /* petals */
@@ -396,7 +335,7 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
   }
 
   /* scroll-driven sky: dawn peach -> noon gold -> afternoon rose */
-  var stops=[[255,206,170],[255,226,160],[250,214,150],[238,170,140]];
+  var stops=[[250,224,186],[255,226,160],[250,214,150],[238,170,140]];
   var sky=$('sky'), sun=$('sun');
   function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t)})}
   function paint(){
@@ -406,8 +345,10 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
     sky.style.background='linear-gradient(to top,rgba('+c+',.7),rgba('+c+',.15) 70%,transparent)';
     var W=$('stage').clientWidth, H=innerHeight;
     var x=W*(.15+.7*t), y=H*(.62-Math.sin(t*Math.PI)*.5);
-    $('bgscene2').style.opacity=Math.max(0,Math.min(1,1-Math.abs(scrollY-innerHeight)/(innerHeight*.7)));
-    $('bgcradle').style.opacity=Math.max(0,1-scrollY/(innerHeight*.75));
+    var f=scrollY/innerHeight, ss=Math.max(0,Math.min(1,1-Math.abs(f-1)/.4));
+    $('bgscene2').style.opacity=ss*ss*(3-2*ss);
+    $('bgcradle').style.opacity=Math.max(0,Math.min(1,1-f/.45));
+    $('hills').style.opacity=1-.9*ss;
     sun.style.transform='translate3d('+x+'px,'+y+'px,0)';
   }
   addEventListener('scroll',paint,{passive:true}); addEventListener('resize',paint); paint();
