@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naming Ceremony · Priya &amp; Pushkar</title>
+<meta name="description" content="Priya &amp; Pushkar invite you to the Naming Ceremony of their little one and the Kanakabisekam of Smt. Indrabai. 24 January 2027, Patels Vijayam, JP Nagar, Bengaluru.">
+<meta name="theme-color" content="#e4c191">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Naming Ceremony · Priya & Pushkar">
+<meta property="og:description" content="24 January 2027 · Patels Vijayam, JP Nagar 7th Phase, Bengaluru. Awaiting your presence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;500;600&family=Cormorant+Upright:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Sans+Kannada:wght@400;500&display=swap">
+<style>
+:root{
+  --sand:#e4c191; --paper:#efd7ab; --ink:#5b3b1f; --ink-2:rgba(91,59,31,.78);
+  --gold:#a87a2c; --gold-deep:#7a5218; --maroon:#6a1d24; --plum:#3f1622; --rail:#6b4a2b;
+  --cw:min(calc(100vw - 28px),500px);
+  --sc:"Cormorant SC","Cormorant Garamond",Georgia,serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --display:"Cormorant Upright","Cormorant Garamond",Georgia,serif;
+  --kn:"Noto Sans Kannada","Tunga",sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1); --door:cubic-bezier(.7,0,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+html.locked,html.locked body{overflow:hidden;height:100%}
+body{margin:0;color:var(--ink);font-family:var(--sc);font-size:17px;line-height:1.5;background:var(--sand);
+  background-image:radial-gradient(circle at 46px 46px,rgba(107,74,43,.16) 0 2px,transparent 2.5px),radial-gradient(circle at 0 0,rgba(107,74,43,.1) 0 2px,transparent 2.5px),radial-gradient(circle at 92px 92px,rgba(107,74,43,.1) 0 2px,transparent 2.5px);
+  background-size:92px 92px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+p,h1,h2,h3{margin:0}h1,h2,h3{font-weight:400}
+a{color:inherit}button{font:inherit;color:inherit}
+
+/* card column + rails */
+.card-bg{position:fixed;inset:0 auto 0 50%;width:var(--cw);transform:translateX(-50%);z-index:0;
+  background:radial-gradient(120% 60% at 50% 0,rgba(255,246,222,.7),transparent 60%),var(--paper);
+  box-shadow:0 0 0 1px rgba(107,74,43,.25),0 0 60px rgba(91,59,31,.18)}
+.rails{position:fixed;top:0;bottom:0;left:50%;width:calc(var(--cw) + 28px);transform:translateX(-50%);z-index:70;pointer-events:none}
+.rails::before,.rails::after{content:"";position:absolute;top:0;bottom:0;width:10px;opacity:.85;
+  background:linear-gradient(90deg,var(--rail) 0 1.4px,transparent 1.4px 4.2px,var(--rail) 4.2px 5.6px,transparent 5.6px 8.4px,var(--rail) 8.4px 9.8px,transparent 9.8px)}
+.rails::before{left:2px}.rails::after{right:2px;transform:scaleX(-1)}
+
+/* painted stage */
+#stage{position:fixed;inset:0 auto 0 50%;width:var(--cw);transform:translateX(-50%);overflow:hidden;z-index:1;pointer-events:none}
+#sky{position:absolute;inset:0;opacity:.9}
+#sun{position:absolute;left:0;top:0;width:44%;aspect-ratio:1;margin:-22% 0 0 -22%;border-radius:50%;will-change:transform;
+  background:radial-gradient(circle,#fff4d0 0 12%,rgba(255,214,130,.9) 16%,rgba(255,190,100,.35) 45%,transparent 70%)}
+#sun::after{content:"";position:absolute;inset:-40%;border-radius:50%;opacity:.7;animation:spin 90s linear infinite;
+  background:repeating-conic-gradient(rgba(255,236,180,.5) 0 2.5deg,transparent 2.5deg 11deg);
+  -webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%)}
+#hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:30%}
+.petal{position:absolute;top:0;border-radius:50% 0 50% 50%;opacity:.75;animation:fall var(--d) linear var(--dl) infinite}
+@keyframes fall{from{transform:translate3d(0,-40px,0) rotate(0)}50%{transform:translate3d(var(--sx),50vh,0) rotate(260deg)}to{transform:translate3d(calc(var(--sx)*-.4),105vh,0) rotate(540deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes nudge{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(5px);opacity:1}}
+@keyframes flicker{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.92,1.1) skewX(-4deg)}60%{transform:scale(1.05,.92) skewX(3deg)}}
+@keyframes rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+
+/* content */
+main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
+.slide{position:relative;min-height:100vh;min-height:100svh;padding:9vh 26px 0;text-align:center}
+.slide.tall{padding-bottom:30vh}
+.txt{position:relative;max-width:26rem;margin:0 auto}
+.txt::before{content:"";position:absolute;inset:-50px -70px;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(239,215,171,.92),rgba(239,215,171,.6) 60%,transparent)}
+.caps{font-family:var(--sc);letter-spacing:.16em;font-weight:500}
+.small{font-size:.86rem;letter-spacing:.18em}
+.goldtxt{background:linear-gradient(180deg,#c09443,#93651f 55%,#6e4612);-webkit-background-clip:text;background-clip:text;color:transparent}
+.display{font-family:var(--display);font-weight:500;line-height:.95}
+.kn{font-family:var(--kn);color:var(--maroon);font-size:1rem}
+.rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto}
+.rule span{flex:0 0 64px;height:1px;background:linear-gradient(to right,transparent,var(--gold))}
+.rule span:last-child{background:linear-gradient(to left,transparent,var(--gold))}
+.rule i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;text-decoration:none;cursor:pointer;
+  background:rgba(250,238,212,.92);border:1px solid rgba(168,122,44,.6);box-shadow:0 6px 16px rgba(91,59,31,.14);
+  font-family:var(--sc);font-weight:600;font-size:.86rem;letter-spacing:.14em;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(91,59,31,.2);background:#fbf1dc}
+.pill svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pills .pill{min-width:200px;justify-content:center}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.panel{margin:0 0 22px;padding:22px 18px;border-radius:18px;background:rgba(250,238,212,.8);border:1px solid rgba(168,122,44,.45);box-shadow:0 10px 30px rgba(91,59,31,.12)}
+
+/* hero */
+.cradle{width:110px;height:110px;margin:0 auto 10px;transform-origin:50% 100%;animation:rock 5s ease-in-out infinite}
+.hero-top{font-size:.8rem;letter-spacing:.3em;color:var(--maroon);margin-bottom:10px}
+#top{padding-top:7vh}
+#bgcradle{position:absolute;inset:0;transition:opacity .25s linear;will-change:opacity}
+.hero-cradle{position:absolute;left:50%;bottom:4vh;width:min(310px,78%);margin-left:calc(min(310px,78%) / -2);pointer-events:none;
+  transform-origin:50% -6%;animation:swing 5.4s ease-in-out infinite alternate;opacity:.9;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);
+  filter:drop-shadow(0 12px 14px rgba(91,59,31,.25))}
+.hero-cradle img{display:block;width:100%;height:auto}
+@keyframes swing{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+@keyframes cradle-in{from{opacity:0}to{opacity:1}}
+.names{font-size:clamp(2.6rem,12vw,3.6rem);margin-top:6px}
+.names .amp{display:block;font-family:var(--sc);font-size:.8rem;letter-spacing:.4em;color:var(--ink);margin:6px 0 4px;-webkit-text-fill-color:var(--ink)}
+.invites{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1.5}
+.title{font-size:clamp(2.6rem,12vw,3.4rem);margin-top:6px}
+.when{margin-top:16px;font-size:1.45rem;line-height:1.25;font-weight:600;letter-spacing:.06em}
+.scroll-cue{margin-top:20px;display:inline-flex;flex-direction:column;align-items:center;font-size:.85rem;letter-spacing:.3em;color:var(--ink)}
+.scroll-cue svg{width:14px;height:14px;stroke:var(--gold-deep);fill:none;stroke-width:1.6;animation:nudge 1.8s ease-in-out infinite}
+
+.mantra{font-size:.95rem;letter-spacing:.14em;color:var(--maroon)}
+.blessing{font-family:var(--serif);font-size:1.15rem;line-height:1.6;margin-top:12px}
+.formal{font-size:clamp(2.2rem,10vw,2.9rem);margin-top:14px}
+.ev-icon{width:76px;height:76px;margin:0 auto 6px}
+.ev-date{font-size:.92rem;color:var(--ink-2)}
+.ev-title{font-size:clamp(2.2rem,11vw,3.5rem);margin-top:2px;overflow-wrap:anywhere}
+.ev-title+.kn{margin-top:8px}
+.ev-time{font-size:1.5rem;font-weight:600}
+.ev-note{font-family:var(--serif);font-style:italic;font-size:1.1rem;margin-top:4px}
+.venue{font-size:1.5rem;font-weight:600;color:var(--maroon)}
+.addr{font-size:.9rem;line-height:1.7}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.count b{display:block;font-family:var(--display);font-size:1.7rem;font-weight:500;line-height:1}
+.count span{font-size:.62rem;letter-spacing:.18em;color:var(--ink-2)}
+.family{list-style:none;margin:0;padding:0;font-size:1rem;line-height:2}
+.signoff{font-size:2.4rem}
+.seal-end{width:70px;height:70px;margin:6px auto}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center}
+#gate.gone{display:none}
+.doors{position:absolute;inset:0;display:flex}
+.door{flex:1;background:radial-gradient(120% 70% at 50% 0,#f1d9ad,transparent 60%),var(--sand);transition:transform 1.5s var(--door);
+  box-shadow:inset 0 0 0 1px rgba(107,74,43,.3),inset 0 0 60px rgba(91,59,31,.25);position:relative}
+.door::after{content:"";position:absolute;inset:18px;border:1px solid rgba(168,122,44,.55);border-radius:6px}
+.door.l{transform-origin:0 50%}.door.r{transform-origin:100% 50%}
+#gate.open .door.l{transform:translateX(-101%)}#gate.open .door.r{transform:translateX(101%)}
+.seam{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(transparent,var(--gold),transparent);transition:opacity .4s}
+#gate.open .seam{opacity:0}
+.gate-face{position:relative;text-align:center;transition:opacity .5s,transform .8s var(--ease)}
+#gate.open .gate-face{opacity:0;transform:scale(.8)}
+.gate-title{font-size:3rem}
+.gate-names{letter-spacing:.3em;margin-bottom:22px}
+#seal{display:block;margin:0 auto;width:132px;height:132px;padding:0;border:0;background:none;cursor:pointer;
+  filter:drop-shadow(0 10px 18px rgba(63,22,34,.45));animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.gate-hint{margin-top:18px;font-size:.8rem;letter-spacing:.3em;color:var(--ink-2)}
+#sound{display:none}
+/* scroll-changing backdrops */
+:root{--fw:calc(var(--cw) - 8px)}
+.bd .frame.flex{width:var(--fw);aspect-ratio:auto;height:min(94svh,calc(var(--fw) * 2.15));box-sizing:border-box;
+  border-style:solid;border-color:transparent;
+  border-width:calc(var(--fw) * 400 / 994) calc(var(--fw) * 70 / 994) calc(var(--fw) * 590 / 994) calc(var(--fw) * 70 / 994);
+  border-image:url(images/kanaka-arch.webp) 400 70 590 70 fill / calc(var(--fw) * 400 / 994) calc(var(--fw) * 70 / 994) calc(var(--fw) * 590 / 994) calc(var(--fw) * 70 / 994) stretch round}
+.bd .frame.flex svg.kalasa{left:calc(var(--fw) * -70 / 994);top:auto;bottom:calc(var(--fw) * -590 / 994);width:var(--fw);height:calc(var(--fw) * 590 / 994)}
+.kalasa{overflow:visible}
+.kalasa .glow{animation:glow 3.6s ease-in-out infinite;transform-origin:497px 1250px}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.08)}}
+.kalasa .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.6s ease-in-out infinite}
+.bdslide .formal{font-size:clamp(1.7rem,8vw,2.2rem);margin-top:10px}
+.slide.bdslide{display:flex;align-items:center;justify-content:center;padding:0 26px}
+.slide.bdslide .txt::before{display:none}
+.bdslide .ev-title{font-size:clamp(2rem,9.5vw,3rem)}
+.bdslide .ev-time{font-size:1.35rem}
+.bdslide .rule{margin:10px auto}
+.join{font-family:var(--serif);font-size:.98rem;line-height:1.4;margin-bottom:12px}
+.naming .goldtxt{background:linear-gradient(180deg,#8a3a6e,#5a1f4a 60%,#3f1232);-webkit-background-clip:text;background-clip:text}
+.naming .kn,.naming .ev-note{color:#5a1f4a}
+.naming .rule span{background:linear-gradient(to right,transparent,#b27a9a)}.naming .rule span:last-child{background:linear-gradient(to left,transparent,#b27a9a)}
+.naming .rule i{background:#8a3a6e}
+/* three-screen layout: every section fits one screen, scroll snaps screen to screen */
+html{scroll-snap-type:y proximity}
+.slide{scroll-snap-align:start;min-height:100svh}
+.slide.closing{display:flex;align-items:center;justify-content:center;padding:3svh 26px}
+.closing .txt{width:100%}
+.closing .venue-block{margin-bottom:16px!important}
+.closing .venue{font-size:1.7rem}
+.closing .addr{font-size:.95rem;line-height:1.5}
+.closing .pills{margin-top:12px;gap:8px;flex-wrap:nowrap}
+.closing .pills .pill{min-width:0;padding:10px 12px;font-size:.8rem;letter-spacing:.06em;white-space:nowrap}
+.closing .panel{margin:0 0 12px;padding:14px 14px}
+.closing .panel>.small{font-size:.9rem}
+.closing .count{margin-top:8px}
+.closing .count b{font-size:2.1rem}
+.closing .count span{font-size:.8rem;color:var(--ink)}
+.closing .rule{margin:8px auto}
+.closing .family{font-size:1.02rem;letter-spacing:.08em;line-height:1.75}
+.closing .seal-end{width:44px;height:44px;margin:2px auto}
+.closing .signoff{font-size:2.3rem}
+.closing .txt>.small{font-size:.95rem}
+@media (max-height:800px){.closing .seal-end{display:none}.closing .panel{padding:10px 12px;margin-bottom:10px}.closing .family{line-height:1.55}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<!-- shared art -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="sg" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#8b2f42"/><stop offset=".55" stop-color="#5a1b2c"/><stop offset="1" stop-color="#34101b"/></radialGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9c"/><stop offset=".5" stop-color="#b98a35"/><stop offset="1" stop-color="#7a5218"/></linearGradient>
+    <symbol id="lotus" viewBox="-30 -22 60 40">
+      <g fill="#f4c9c0" stroke="#a8505a" stroke-width=".8">
+        <path d="M0 14 C-6 4 -6 -8 0 -18 C6 -8 6 4 0 14Z"/>
+        <path d="M-2 14 C-14 10 -22 0 -24 -8 C-12 -6 -4 2 -2 14Z"/>
+        <path d="M2 14 C14 10 22 0 24 -8 C12 -6 4 2 2 14Z"/>
+        <path d="M-4 15 C-20 16 -28 10 -30 4 C-18 2 -8 6 -4 15Z" fill="#f9dcd5"/>
+        <path d="M4 15 C20 16 28 10 30 4 C18 2 8 6 4 15Z" fill="#f9dcd5"/>
+      </g>
+    </symbol>
+    <symbol id="seal-art" viewBox="-70 -70 140 140" overflow="visible">
+      <path d="M0-62 C20-66 40-52 50-38 C64-28 68-8 60 10 C66 28 52 50 34 56 C20 68 0 68-14 60 C-34 64-56 50-58 30 C-68 14-64-10-56-24 C-60-44-40-60-20-58 C-12-62-6-62 0-62Z" fill="url(#sg)"/>
+      <circle r="42" fill="none" stroke="#e9c97a" stroke-width="1.6" opacity=".85"/>
+      <circle r="37" fill="none" stroke="#e9c97a" stroke-width=".7" stroke-dasharray="1.5 3.2" opacity=".7"/>
+      <g transform="translate(0 4) scale(.62)"><use href="#lotus" x="-30" y="-22" width="60" height="40" style="filter:saturate(.3) brightness(1.5)"/></g>
+      <g fill="#f3dc9c"><circle cx="0" cy="-22" r="3.2"/></g>
+    </symbol>
+    <symbol id="ico-baby" viewBox="0 0 100 100"><g stroke="#7a5218" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="50" cy="50" r="46" fill="#fbeccb" stroke-width="1.6"/>
+      <circle cx="50" cy="50" r="41" fill="none" stroke="#c9a04a" stroke-width="1" stroke-dasharray="1.5 3.5"/>
+      <path d="M20 90 C20 68 34 62 50 62 C66 62 80 68 80 90 C70 97 30 97 20 90Z" fill="#f4b8b0" stroke="#a8505a"/>
+      <path d="M34 66 C42 74 58 74 66 66" fill="none" stroke="#a8505a"/>
+      <circle cx="50" cy="42" r="21" fill="#fde2c4"/>
+      <path d="M42 22 C44 15 52 14 54 20 C52 18 48 18 46 22" fill="none"/>
+      <path d="M38 36 C42 28 58 28 62 36" fill="none" stroke-width="1.4"/>
+      <path d="M41 43 q3 3 6 0 M53 43 q3 3 6 0" fill="none" stroke="#5b3b1f" stroke-width="1.8"/>
+      <path d="M45 52 q5 5 10 0" fill="none" stroke="#a8505a" stroke-width="1.8"/>
+      <circle cx="38" cy="49" r="3.4" fill="#f4a8a0" stroke="none" opacity=".7"/><circle cx="62" cy="49" r="3.4" fill="#f4a8a0" stroke="none" opacity=".7"/>
+      <circle cx="50" cy="47" r="1" fill="#a8505a" stroke="none"/></g></symbol>
+    <symbol id="ico-cradle" viewBox="0 0 80 80"><g fill="none" stroke="#7a5218" stroke-width="2" stroke-linecap="round">
+      <path d="M40 6 V20 M16 20 H64"/><path d="M14 32 C14 54 28 64 40 64 C52 64 66 54 66 32 Z" fill="#f3dc9c"/><path d="M22 44 H58" stroke="#a87a2c"/><path d="M26 56 C34 60 46 60 54 56" stroke="#a87a2c"/></g></symbol>
+    <symbol id="ico-kalasa" viewBox="0 0 80 80"><g fill="none" stroke="#7a5218" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 8 C46 16 46 22 40 26 C34 22 34 16 40 8Z" fill="#8aa156" stroke="#4f6a2a"/><path d="M28 28 H52 M30 28 C20 36 20 58 32 66 H48 C60 58 60 36 50 28" fill="#f3dc9c"/><path d="M26 44 H54" stroke="#a87a2c"/><circle cx="40" cy="52" r="3" fill="#a87a2c"/></g></symbol>
+    <symbol id="ico-diya" viewBox="0 0 80 80"><g stroke="#7a5218" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M40 18 C46 26 46 32 40 38 C34 32 34 26 40 18Z" fill="#f5b942" style="transform-origin:40px 38px;animation:flicker 1.5s ease-in-out infinite"/>
+      <path d="M12 44 C12 58 26 66 40 66 C54 66 68 58 68 44 Z" fill="#f3dc9c"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="card-bg"></div>
+<div class="rails"></div>
+<div id="stage" aria-hidden="true">
+  <div id="sky"></div>
+  <div id="sun"></div>
+  <svg id="hills" viewBox="0 0 500 150" preserveAspectRatio="none"><path d="M0 150 V80 C60 40 120 90 190 70 S330 30 400 70 S470 60 500 50 V150Z" fill="#8a6a3a" opacity=".28"/><path d="M0 150 V105 C80 80 150 120 240 100 S400 80 500 105 V150Z" fill="#6b4a2b" opacity=".35"/></svg>
+  <div id="bgcradle"><div class="hero-cradle"><img src="images/cradle-swing.webp" alt=""></div></div>
+  <div id="petals"></div>
+</div>
+
+<main id="main">
+  <section class="slide" id="top">
+    <div class="txt">
+      <p class="mantra caps rv" style="margin-bottom:34px">|| Om Ganeshaya Namaha ||</p>
+      <h1 class="names display goldtxt rv" style="--i:1" aria-label="Priya and Pushkar">Priya<span class="amp">&amp;</span>Pushkar</h1>
+      <p class="invites rv" style="--i:2">cordially invite you to a special celebration as we name our little one</p>
+      <p class="when caps rv" style="--i:3;margin-top:14px">24 January 2027</p>
+      <p class="caps small rv" style="--i:4;margin-top:10px">Patels Vijayam · JP Nagar, Bengaluru</p>
+      <p class="scroll-cue caps rv" style="--i:5">Scroll<svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></p>
+    </div>
+  </section>
+
+  <section class="slide bdslide">
+    <div class="txt">
+      <p class="blessing rv" style="--i:1">Join us as we celebrate two blessings under one roof: a name for the newest member of our family, and a milestone for its eldest.</p>
+      <h2 class="formal display goldtxt rv" style="--i:2">Smt. Indrabai</h2>
+      <div class="rule rv" style="--i:3"><span></span><i></i><span></span></div>
+      <h2 class="ev-title display goldtxt rv" style="--i:4">Kanakabisekam</h2>
+      <p class="ev-time caps rv" style="--i:5">10:30 AM</p>
+      <div class="rule rv" style="--i:6;margin:22px auto"><span></span><i></i><span></span></div>
+      <h2 class="ev-title display goldtxt rv" style="--i:8">Naming Ceremony</h2>
+      <p class="ev-time caps rv" style="--i:9">11:30 AM</p>
+      <p class="ev-note rv" style="--i:10">Followed by lunch</p>
+    </div>
+  </section>
+
+  <section class="slide closing">
+    <div class="txt">
+      <div class="venue-block" style="margin-bottom:30px">
+      <p class="caps small rv" style="--i:1;color:var(--maroon)">Venue</p>
+      <p class="venue caps rv" style="--i:2">Patels Vijayam</p>
+      <p class="addr caps rv" style="--i:3">JP Nagar 7th Phase<br>Bengaluru</p>
+      <div class="pills rv" style="--i:4">
+        <a class="pill" id="calendar" href="#" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Add to calendar</a>
+        <a class="pill" href="https://www.google.com/maps/search/?api=1&query=Patels%20Vijayam%20JP%20Nagar%207th%20Phase%20Bengaluru" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Directions</a>
+      </div>
+      </div>
+      <div class="panel rv">
+        <p class="caps small">Counting down to the celebration</p>
+        <div class="count">
+          <div><b id="cd-d">00</b><span class="caps">Days</span></div>
+          <div><b id="cd-h">00</b><span class="caps">Hours</span></div>
+          <div><b id="cd-m">00</b><span class="caps">Minutes</span></div>
+          <div><b id="cd-s">00</b><span class="caps">Seconds</span></div>
+        </div>
+      </div>
+      <div class="panel rv" style="--i:1">
+        <h2 class="display goldtxt" style="font-size:2rem">Awaiting your presence</h2>
+        <div class="rule"><span></span><i></i><span></span></div>
+        <ul class="family caps">
+          <li>Latha &amp; Venkatsubramaniam</li>
+          <li>Geethanjali &amp; Eashwar</li>
+          <li>Aadvik</li>
+        </ul>
+      </div>
+      <svg class="seal-end rv" style="--i:2" viewBox="-70 -70 140 140" aria-hidden="true"><use href="#seal-art" x="-70" y="-70" width="140" height="140"/></svg>
+      <p class="signoff display goldtxt rv" style="--i:3">Priya &amp; Pushkar</p>
+      <p class="caps small rv" style="--i:3">Sunday · 24 January 2027</p>
+      <div class="pills rv" style="--i:4"><button type="button" class="pill" id="to-top">Back to the beginning</button></div>
+    </div>
+  </section>
+</main>
+
+<div id="gate" role="dialog" aria-label="Sealed invitation">
+  <div class="doors" aria-hidden="true"><div class="door l"></div><div class="door r"></div><div class="seam"></div></div>
+  <div class="gate-face">
+    <p class="gate-title display goldtxt">Naming Ceremony</p>
+    <p class="gate-names caps">Priya &amp; Pushkar</p>
+    <button type="button" id="seal" aria-label="Open the invitation"><svg viewBox="-70 -70 140 140"><use href="#seal-art" x="-70" y="-70" width="140" height="140"/></svg></button>
+    <p class="gate-hint caps">Tap the seal to open</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root=document.documentElement; root.classList.add('locked');
+
+  /* petals */
+  var pet=$('petals'), cols=['#f4b6b0','#f9d3a8','#f2c14e','#e8a0a8'];
+  if(!reduce) for(var i=0;i<14;i++){
+    var p=document.createElement('i'); p.className='petal'; var w=8+Math.random()*9;
+    p.style.cssText='left:'+Math.random()*100+'%;width:'+w+'px;height:'+w*.7+'px;background:'+cols[i%4]+
+      ';--d:'+(11+Math.random()*9)+'s;--dl:'+(-Math.random()*18)+'s;--sx:'+((Math.random()-.5)*120)+'px';
+    pet.appendChild(p);
+  }
+
+  /* scroll-driven sky: dawn peach -> noon gold -> afternoon rose */
+  var stops=[[255,206,170],[255,226,160],[250,214,150],[238,170,140]];
+  var sky=$('sky'), sun=$('sun');
+  function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t)})}
+  function paint(){
+    var max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    var t=Math.min(1,Math.max(0,scrollY/max)), s=t*(stops.length-1), k=Math.min(stops.length-2,Math.floor(s));
+    var c=mix(stops[k],stops[k+1],s-k);
+    sky.style.background='linear-gradient(to top,rgba('+c+',.7),rgba('+c+',.15) 70%,transparent)';
+    var W=$('stage').clientWidth, H=innerHeight;
+    var x=W*(.15+.7*t), y=H*(.62-Math.sin(t*Math.PI)*.5);
+    $('bgcradle').style.opacity=Math.max(0,1-scrollY/(innerHeight*.75));
+    sun.style.transform='translate3d('+x+'px,'+y+'px,0)';
+  }
+  addEventListener('scroll',paint,{passive:true}); addEventListener('resize',paint); paint();
+
+  /* backdrops follow the section at the middle of the screen */
+  var bds=document.querySelectorAll('.bd');
+  var bio=new IntersectionObserver(function(es){es.forEach(function(e){
+    var id=e.target.getAttribute('data-bd');
+    document.getElementById(id).classList.toggle('on',e.isIntersecting);
+  })},{rootMargin:'-45% 0px -45% 0px'});
+  document.querySelectorAll('[data-bd]').forEach(function(el){bio.observe(el)});
+
+  /* reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  /* gate */
+  var gate=$('gate');
+  $('seal').addEventListener('click',function(){
+    gate.classList.add('open'); root.classList.remove('locked');
+    setTimeout(function(){gate.classList.add('gone')},reduce?0:1600);
+  });
+  $('to-top').addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+
+  /* countdown to 24 Jan 2027, 10:30 IST */
+  var target=new Date('2027-01-24T10:30:00+05:30').getTime();
+  function pad(n){return String(n).padStart(2,'0')}
+  function tick(){
+    var d=Math.max(0,target-Date.now()), s=Math.floor(d/1000);
+    $('cd-d').textContent=pad(Math.floor(s/86400));
+    $('cd-h').textContent=pad(Math.floor(s%86400/3600));
+    $('cd-m').textContent=pad(Math.floor(s%3600/60));
+    $('cd-s').textContent=pad(s%60);
+  }
+  tick(); setInterval(tick,1000);
+
+  /* add to calendar (Google), 10:30-14:00 IST = 05:00-08:30 UTC */
+  $('calendar').href='https://calendar.google.com/calendar/render?action=TEMPLATE'+
+    '&text='+encodeURIComponent('Naming Ceremony & Kanakabisekam')+
+    '&dates=20270124T050000Z/20270124T083000Z'+
+    '&details='+encodeURIComponent('Naming Ceremony of Priya & Pushkar\'s little one and Kanakabisekam of Smt. Indrabai. 10:30 AM Kanakabisekam, 11:30 AM Naming Ceremony, followed by lunch.')+
+    '&location='+encodeURIComponent('Patels Vijayam, JP Nagar 7th Phase, Bengaluru');
+})();
+</script>
+</body>
+</html>
