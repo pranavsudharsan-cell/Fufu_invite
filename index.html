@@ -126,24 +126,39 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
 .rv.in{opacity:1;transform:none}
 
 /* gate */
-#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center}
+#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #gate.gone{display:none}
 .doors{position:absolute;inset:0;display:flex}
-.door{flex:1;background:radial-gradient(120% 70% at 50% 0,#f1d9ad,transparent 60%),var(--sand);transition:transform 1.5s var(--door);
-  box-shadow:inset 0 0 0 1px rgba(107,74,43,.3),inset 0 0 60px rgba(91,59,31,.25);position:relative}
-.door::after{content:"";position:absolute;inset:18px;border:1px solid rgba(168,122,44,.55);border-radius:6px}
-.door.l{transform-origin:0 50%}.door.r{transform-origin:100% 50%}
+.door{flex:1;position:relative;overflow:hidden;transition:transform 1.5s var(--door);
+  background:linear-gradient(90deg,#5e3a1b,#8a5a2e 22%,#7a4d24 70%,#5e3a1b);box-shadow:inset 0 0 40px rgba(40,20,5,.5)}
 #gate.open .door.l{transform:translateX(-101%)}#gate.open .door.r{transform:translateX(101%)}
-.seam{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(transparent,var(--gold),transparent);transition:opacity .4s}
+.door.r .decor{transform:scaleX(-1)}
+.panes{position:absolute;inset:2.5svh 0 9svh 0;padding:0 7px 0 38px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);gap:7px}
+.door.r .panes{padding:0 38px 0 7px}
+.panes i{background:linear-gradient(180deg,#fbf3e0,#f6e9cc);box-shadow:inset 0 0 0 1px rgba(90,55,25,.35),inset 0 3px 8px rgba(120,80,30,.12)}
+.decor{position:absolute;inset:0;pointer-events:none}
+.pillar{position:absolute;left:0;top:14svh;bottom:6svh;width:32px;
+  background:linear-gradient(90deg,#4e2f14,#a06f3b 45%,#5e3a1b);box-shadow:3px 0 8px rgba(30,15,5,.4)}
+.pillar::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,.2) 0 2px,transparent 2px 16px)}
+.pillar::after{content:"";position:absolute;left:-4px;right:-4px;top:-10px;height:18px;background:linear-gradient(90deg,#4e2f14,#b07c44 50%,#4e2f14);border-radius:3px}
+.garland{position:absolute;left:0;top:0;width:min(50vw,190px);height:auto}
+.pots{position:absolute;left:0;bottom:5svh;width:min(46vw,190px);height:auto}
+.floor{position:absolute;left:0;right:0;bottom:0;height:7svh;background:
+  repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 1px,transparent 1px 46px),linear-gradient(#b07c44,#7a4d24);box-shadow:inset 0 4px 8px rgba(30,15,5,.45)}
+.seam{position:absolute;left:50%;top:0;bottom:0;width:12px;margin-left:-6px;z-index:2;transition:opacity .4s;
+  background:linear-gradient(90deg,#4e2f14,#9a6a38 50%,#4e2f14);box-shadow:0 0 10px rgba(30,15,5,.5)}
 #gate.open .seam{opacity:0}
-.gate-face{position:relative;text-align:center;transition:opacity .5s,transform .8s var(--ease)}
+.gate-face{position:relative;z-index:3;text-align:center;transition:opacity .5s,transform .8s var(--ease)}
 #gate.open .gate-face{opacity:0;transform:scale(.8)}
-.gate-title{font-size:3rem}
-.gate-names{letter-spacing:.3em;margin-bottom:22px}
-#seal{display:block;margin:0 auto;width:132px;height:132px;padding:0;border:0;background:none;cursor:pointer;
-  filter:drop-shadow(0 10px 18px rgba(63,22,34,.45));animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-.gate-hint{margin-top:18px;font-size:.8rem;letter-spacing:.3em;color:var(--ink-2)}
+#seal{display:block;margin:0 auto;width:min(38vw,150px);padding:0;border:0;background:none;cursor:pointer;
+  filter:drop-shadow(0 10px 16px rgba(40,10,20,.45));animation:pulse 2.6s ease-in-out infinite}
+#seal svg{display:block;width:100%;height:auto}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.gate-plaque{display:inline-block;margin-bottom:18px;padding:12px 26px 14px;border-radius:16px;background:rgba(251,243,224,.93);
+  box-shadow:0 6px 18px rgba(40,20,5,.3),inset 0 0 0 1px rgba(168,122,44,.55)}
+.gate-title{font-size:clamp(2rem,10vw,2.8rem);line-height:1.05}
+.gate-names{letter-spacing:.3em;margin-top:4px;font-size:.95rem}
+.gate-hint{display:inline-block;margin-top:16px;padding:6px 14px;border-radius:999px;background:rgba(251,243,224,.92);font-size:.82rem;letter-spacing:.24em;color:var(--ink)}
 #sound{display:none}
 /* scroll-changing backdrops */
 :root{--fw:calc(var(--cw) - 8px)}
@@ -301,8 +316,6 @@ html{scroll-snap-type:y proximity}
         </ul>
       </div>
       <svg class="seal-end rv" style="--i:2" viewBox="-70 -70 140 140" aria-hidden="true"><use href="#seal-art" x="-70" y="-70" width="140" height="140"/></svg>
-      <p class="signoff display goldtxt rv" style="--i:3">Priya &amp; Pushkar</p>
-      <p class="caps small rv" style="--i:3">Sunday · 24 January 2027</p>
       <div class="pills rv" style="--i:4"><button type="button" class="pill" id="to-top">Back to the beginning</button></div>
     </div>
   </section>
@@ -311,8 +324,10 @@ html{scroll-snap-type:y proximity}
 <div id="gate" role="dialog" aria-label="Sealed invitation">
   <div class="doors" aria-hidden="true"><div class="door l"></div><div class="door r"></div><div class="seam"></div></div>
   <div class="gate-face">
-    <p class="gate-title display goldtxt">Naming Ceremony</p>
-    <p class="gate-names caps">Priya &amp; Pushkar</p>
+    <div class="gate-plaque">
+      <p class="gate-title display goldtxt">Naming Ceremony</p>
+      <p class="gate-names caps">Priya &amp; Pushkar</p>
+    </div>
     <button type="button" id="seal" aria-label="Open the invitation"><svg viewBox="-70 -70 140 140"><use href="#seal-art" x="-70" y="-70" width="140" height="140"/></svg></button>
     <p class="gate-hint caps">Tap the seal to open</p>
   </div>
@@ -322,6 +337,26 @@ html{scroll-snap-type:y proximity}
 (function(){
   var $=function(id){return document.getElementById(id)};
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* gate decor: panes, pillar, garlands, pots */
+  (function(){
+    var strands=[[16,70,1],[34,118,1],[52,84,0],[70,150,1],[88,62,0],[106,104,1],[124,52,0],[142,92,1]],g='';
+    strands.forEach(function(t){var x=t[0],y=t[1];
+      g+='<line x1="'+x+'" y1="-4" x2="'+x+'" y2="'+y+'" stroke="#fdf9ec" stroke-width="7" stroke-linecap="round"/><line x1="'+x+'" y1="-4" x2="'+x+'" y2="'+y+'" stroke="#d9cfae" stroke-width="7" stroke-dasharray="1 6"/>';
+      if(t[2])g+='<rect x="'+(x-4)+'" y="'+y+'" width="8" height="9" rx="2" fill="#2f6b3a"/><path d="M'+x+' '+(y+8)+' c-9 3 -10 17 0 24 c10 -7 9 -21 0 -24z" fill="#d81b60"/><path d="M'+x+' '+(y+12)+' v14" stroke="#ff7aa8" stroke-width="1.2"/>';});
+    var leaves='<path d="M-14 -6 C26 8 70 20 108 60 C60 44 22 34 -14 30Z" fill="#2c6a2c"/><path d="M-14 16 C34 24 80 46 116 96 C70 70 28 54 -14 46Z" fill="#4a8a38"/><path d="M-14 38 C30 46 64 66 88 108 C54 86 26 74 -14 64Z" fill="#2c6a2c"/>';
+    var garland='<svg class="garland" viewBox="0 0 160 190" aria-hidden="true">'+leaves+g+'</svg>';
+    var pots='<svg class="pots" viewBox="0 0 170 130" aria-hidden="true">'+
+      '<g><rect x="8" y="78" width="50" height="6" rx="2" fill="#5e3a1b"/><rect x="12" y="84" width="5" height="40" fill="#6b4220"/><rect x="49" y="84" width="5" height="40" fill="#6b4220"/><rect x="14" y="104" width="38" height="4" fill="#6b4220"/>'+
+      '<ellipse cx="33" cy="68" rx="14" ry="9" fill="#d9a441"/><circle cx="46" cy="58" r="6.5" fill="#d9a441"/><path d="M50 58 q9 3 7 14" stroke="#d9a441" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="22" y="72" width="4" height="8" fill="#b07f25"/><rect x="38" y="72" width="4" height="8" fill="#b07f25"/></g>'+
+      '<g><path d="M78 124 C66 116 68 92 82 86 L112 86 C126 92 128 116 116 124Z" fill="#c8923a"/><path d="M80 88 H114 V93 H80Z" fill="#e5b85c"/>'+
+      '<g fill="#2f6b3a"><path d="M96 86 C80 70 70 56 74 44 C88 54 96 70 96 86Z"/><path d="M96 86 C112 70 124 58 120 44 C106 54 98 70 96 86Z"/></g>'+
+      '<g fill="#e8588a"><circle cx="92" cy="62" r="9"/><circle cx="108" cy="66" r="8"/><circle cx="98" cy="50" r="8"/></g><g fill="#fdf5e6"><circle cx="82" cy="72" r="5"/><circle cx="114" cy="52" r="5"/><circle cx="100" cy="74" r="4"/></g></g>'+
+      '<g><rect x="128" y="108" width="26" height="5" rx="2" fill="#5e3a1b"/><rect x="131" y="113" width="4" height="12" fill="#6b4220"/><rect x="147" y="113" width="4" height="12" fill="#6b4220"/><ellipse cx="141" cy="100" rx="12" ry="8" fill="#c8923a"/><g fill="#e8588a"><circle cx="136" cy="92" r="5"/><circle cx="146" cy="93" r="5"/></g><g fill="#2f6b3a"><ellipse cx="141" cy="90" rx="9" ry="3"/></g></g></svg>';
+    var panes='<div class="panes">'+new Array(11).join('<i></i>')+'</div>';
+    document.querySelectorAll('.door').forEach(function(d){
+      d.innerHTML=panes+'<div class="floor"></div><div class="decor"><div class="pillar"></div>'+garland+pots+'</div>';
+    });
+  })();
   var root=document.documentElement; root.classList.add('locked');
 
   /* petals */
