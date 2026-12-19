@@ -93,9 +93,8 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);
   filter:drop-shadow(0 12px 14px rgba(91,59,31,.25))}
 #bgscene2{position:absolute;left:0;right:0;bottom:0;opacity:0;will-change:opacity}
-#bgscene2 img{display:block;width:94%;margin:0 auto;height:auto;transform:translateY(6%);
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 40%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 40%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
+#bgscene2 img{display:block;width:100%;height:auto;opacity:.58;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 42%);mask-image:linear-gradient(to bottom,transparent 0,#000 42%)}
 .hero-cradle img{display:block;width:100%;height:auto}
 @keyframes swing{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
 @keyframes cradle-in{from{opacity:0}to{opacity:1}}
@@ -177,7 +176,10 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
 .kalasa .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.6s ease-in-out infinite}
 .bdslide .formal{font-size:clamp(1.7rem,8vw,2.2rem);margin-top:10px}
 .slide.bdslide{display:flex;align-items:center;justify-content:center;padding:0 26px}
-.slide.bdslide .txt::before{display:none}
+.slide.bdslide .txt::before{display:block;inset:-30px -34px;background:radial-gradient(closest-side,rgba(247,229,190,.92),rgba(247,229,190,.7) 62%,transparent)}
+.bdslide .goldtxt{background:linear-gradient(180deg,#9a6a1c,#6e4410 60%,#4a2c08);-webkit-background-clip:text;background-clip:text}
+.bdslide .txt{color:#3f2710}
+.bdslide .txt p,.bdslide .txt h2{filter:drop-shadow(0 0 5px rgba(250,238,212,.95)) drop-shadow(0 0 10px rgba(250,238,212,.7))}
 .bdslide .ev-title{font-size:clamp(2rem,9.5vw,3rem)}
 .bdslide .ev-time{font-size:1.35rem}
 .bdslide .rule{margin:10px auto}
