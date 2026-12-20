@@ -86,7 +86,9 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
 /* hero */
 .cradle{width:110px;height:110px;margin:0 auto 10px;transform-origin:50% 100%;animation:rock 5s ease-in-out infinite}
 .hero-top{font-size:.8rem;letter-spacing:.3em;color:var(--maroon);margin-bottom:10px}
-#top{padding-top:7vh}
+#top{padding-top:calc(7vh + 18px)}
+#top .mantra{margin-bottom:36px}
+@media (max-height:700px){#top{padding-top:28px}#top .ganesha{width:44px;margin-bottom:6px}#top .mantra{margin-bottom:22px}#top .names{font-size:min(3.4rem,8.6svh)}#top .names .amp{margin:2px 0}#top .invites{font-size:1rem;line-height:1.35}#top .when{margin-top:8px!important}#top .small{margin-top:6px!important}.hero-cradle{width:27svh;margin-left:-13.5svh;bottom:2svh}}
 #bgcradle{position:absolute;inset:0;transition:opacity .25s linear;will-change:opacity}
 .hero-cradle{position:absolute;left:50%;bottom:4vh;width:min(310px,78%);margin-left:calc(min(310px,78%) / -2);pointer-events:none;
   transform-origin:50% -6%;animation:swing 2.9s ease-in-out infinite alternate;opacity:.9;
@@ -117,10 +119,10 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
 .ev-title+.kn{margin-top:8px}
 .ev-time{font-size:1.5rem;font-weight:600}
 .ev-note{font-family:var(--serif);font-style:italic;font-size:1.1rem;margin-top:4px}
-.ganesha{display:block;width:52px;height:auto;margin:0 auto 10px;filter:drop-shadow(0 2px 4px rgba(91,59,31,.3))}
+.ganesha{display:block;width:84px;height:auto;margin:0 auto 12px;}
 .bdslide .ev-note{font-size:1.6rem;font-weight:500;color:#6a4a2a;margin-top:6px}
-.slide.bdslide{align-items:flex-start!important;padding-top:max(14px,4.5vh)!important}
-@media (max-height:700px){.ganesha{width:34px;margin-bottom:2px}.bdslide .blessing{font-size:1.02rem;line-height:1.4}.bdslide .formal{margin-top:4px}.bdslide .rule,.bdslide .rule[style]{margin:8px auto!important}.slide.bdslide{padding-top:10px!important}}
+.slide.bdslide{padding-bottom:min(calc(var(--cw) * .2),12svh)!important}
+@media (max-height:700px){.slide.bdslide{padding-bottom:calc(var(--cw) * .34)!important}.ganesha{width:58px;margin-bottom:6px}.bdslide .blessing{font-size:1.02rem;line-height:1.4}.bdslide .formal{margin-top:4px}.bdslide .rule,.bdslide .rule[style]{margin:8px auto!important}}
 @media (max-height:760px){#bgscene2 img{width:auto;max-width:100%;height:36svh;margin:0 auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%);mask-image:linear-gradient(to bottom,transparent 0,#000 22%)}}
 #mute{position:fixed;top:12px;right:max(12px,calc(50vw - var(--cw) / 2 + 12px));z-index:60;width:38px;height:38px;border-radius:50%;border:1px solid rgba(138,98,40,.5);background:rgba(250,236,208,.88);color:#6a4a2a;display:none;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(91,59,31,.2)}
 #mute.on{display:flex}
@@ -256,7 +258,8 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
   <button type="button" id="mute" aria-label="Mute music"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
   <section class="slide" id="top">
     <div class="txt">
-      <p class="mantra caps rv" style="margin-bottom:34px">|| Om Ganeshaya Namaha ||</p>
+      <img class="ganesha rv" style="--i:0" src="images/ganesha-line.webp" alt="Lord Ganesha" width="440" height="609">
+      <p class="mantra caps rv">|| Om Ganeshaya Namaha ||</p>
       <h1 class="names display goldtxt rv" style="--i:1" aria-label="Priya and Pushkar">Priya<span class="amp">&amp;</span>Pushkar</h1>
       <p class="invites rv" style="--i:2">cordially invite you to a special celebration as we name our little one</p>
       <p class="when caps rv" style="--i:3;margin-top:14px">24 January 2027</p>
@@ -267,7 +270,6 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
 
   <section class="slide bdslide">
     <div class="txt">
-      <img class="ganesha rv" style="--i:0" src="images/ganesha-lotus.webp" alt="Lord Ganesha" width="480" height="633">
       <p class="blessing rv" style="--i:1">Join us as we celebrate two blessings under one roof: a name for the newest member of our family, and a milestone for its eldest.</p>
       <h2 class="formal display goldtxt rv" style="--i:2">Smt. Indrabai</h2>
       <div class="rule rv" style="--i:3"><span></span><i></i><span></span></div>
