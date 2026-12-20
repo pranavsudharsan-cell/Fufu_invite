@@ -92,6 +92,8 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
   transform-origin:50% -6%;animation:swing 2.9s ease-in-out infinite alternate;opacity:.9;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);
   filter:drop-shadow(0 12px 14px rgba(91,59,31,.25))}
+#bgscene3{position:absolute;inset:0;opacity:0;will-change:opacity}
+#bgscene3 img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:.92}
 #bgscene2{position:absolute;left:0;right:0;bottom:0;opacity:0;will-change:opacity}
 #bgscene2 img{display:block;width:100%;height:auto;opacity:.58;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 42%);mask-image:linear-gradient(to bottom,transparent 0,#000 42%)}
@@ -260,6 +262,7 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
   <div id="sun"></div>
   <svg id="hills" viewBox="0 0 500 150" preserveAspectRatio="none"><path d="M0 150 V80 C60 40 120 90 190 70 S330 30 400 70 S470 60 500 50 V150Z" fill="#8a6a3a" opacity=".28"/><path d="M0 150 V105 C80 80 150 120 240 100 S400 80 500 105 V150Z" fill="#6b4a2b" opacity=".35"/></svg>
   <div id="bgcradle"><div class="hero-cradle"><img src="images/cradle-swing.webp" alt=""></div></div>
+  <div id="bgscene3"><img src="images/scene3.webp" alt=""></div>
   <div id="bgscene2"><img src="images/scene2.webp" alt=""></div>
   <div id="birds" aria-hidden="true"></div>
   <div id="petals"></div>
@@ -365,7 +368,9 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
     var f=scrollY/innerHeight, ss=Math.max(0,Math.min(1,1-Math.abs(f-1)/.4));
     $('bgscene2').style.opacity=ss*ss*(3-2*ss);
     $('bgcradle').style.opacity=Math.max(0,Math.min(1,1-f/.45));
-    $('hills').style.opacity=1-.9*ss;
+    var s3=Math.max(0,Math.min(1,(f-1.55)/.4));s3=s3*s3*(3-2*s3);
+    $('bgscene3').style.opacity=s3;
+    $('hills').style.opacity=Math.min(1-.9*ss,1-s3);
     sun.style.transform='translate3d('+x+'px,'+y+'px,0)';
   }
   addEventListener('scroll',paint,{passive:true}); addEventListener('resize',paint); paint();
