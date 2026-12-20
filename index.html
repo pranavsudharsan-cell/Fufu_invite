@@ -89,7 +89,7 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
 #top{padding-top:7vh}
 #bgcradle{position:absolute;inset:0;transition:opacity .25s linear;will-change:opacity}
 .hero-cradle{position:absolute;left:50%;bottom:4vh;width:min(310px,78%);margin-left:calc(min(310px,78%) / -2);pointer-events:none;
-  transform-origin:50% -6%;animation:swing 5.4s ease-in-out infinite alternate;opacity:.9;
+  transform-origin:50% -6%;animation:swing 2.9s ease-in-out infinite alternate;opacity:.9;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);
   filter:drop-shadow(0 12px 14px rgba(91,59,31,.25))}
 #bgscene2{position:absolute;left:0;right:0;bottom:0;opacity:0;will-change:opacity}
@@ -115,6 +115,19 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
 .ev-title+.kn{margin-top:8px}
 .ev-time{font-size:1.5rem;font-weight:600}
 .ev-note{font-family:var(--serif);font-style:italic;font-size:1.1rem;margin-top:4px}
+.ganesha{display:block;width:104px;height:auto;margin:0 auto 10px;filter:drop-shadow(0 2px 4px rgba(91,59,31,.3))}
+.bdslide .ev-note{font-size:1.6rem;font-weight:500;color:#6a4a2a;margin-top:6px}
+.slide.bdslide{align-items:flex-start!important;padding-top:max(14px,4.5vh)!important}
+@media (max-height:700px){.ganesha{width:62px;margin-bottom:2px}.bdslide .blessing{font-size:1.02rem;line-height:1.4}.bdslide .formal{margin-top:4px}.bdslide .rule,.bdslide .rule[style]{margin:8px auto!important}.slide.bdslide{padding-top:10px!important}}
+@media (max-height:760px){#bgscene2 img{width:auto;max-width:100%;height:36svh;margin:0 auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%);mask-image:linear-gradient(to bottom,transparent 0,#000 22%)}}
+#mute{position:fixed;top:12px;right:max(12px,calc(50vw - var(--cw) / 2 + 12px));z-index:60;width:38px;height:38px;border-radius:50%;border:1px solid rgba(138,98,40,.5);background:rgba(250,236,208,.88);color:#6a4a2a;display:none;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(91,59,31,.2)}
+#mute.on{display:flex}
+#mute svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#mute .x{display:none}#mute.off .w{display:none}#mute.off .x{display:block}
+#birds{position:absolute;left:0;right:0;top:0;height:30%;overflow:hidden;pointer-events:none}
+.bird{position:absolute;left:-60px;width:40px;height:20px;animation:fly linear infinite;opacity:.7;overflow:visible}
+@keyframes fly{from{transform:translateX(0)}to{transform:translateX(calc(var(--cw) + 120px))}}
+@media (prefers-reduced-motion:reduce){.bird{animation:none;left:30%}}
 .venue{font-size:1.5rem;font-weight:600;color:var(--maroon)}
 .addr{font-size:.9rem;line-height:1.7}
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
@@ -129,11 +142,11 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
 .rv.in{opacity:1;transform:none}
 
 /* gate */
-#gate{--AR:.5625;--SY:.504;--img:url(images/gate-door.webp);--G:calc(var(--cw) + 28px);--W:max(var(--G),calc(100svh * .506));--H:calc(var(--W) / var(--AR));
+#gate{--AR:.5625;--SY:.504;--img:url(images/gate-door-invite.webp);--G:calc(var(--cw) + 28px);--W:max(var(--G),calc(100svh * .506));--H:calc(var(--W) / var(--AR));
   position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f8eacf;transition:background .5s}
 #gate.open{background:transparent}
 #gate.gone{display:none}
-@media (min-aspect-ratio:3/5) and (min-width:480px){#gate{--AR:.8208;--SY:.623;--img:url(images/gate-door-wide.webp);--W:max(var(--G),calc(100svh * .8208 * .97))}}
+@media (min-aspect-ratio:3/5) and (min-width:480px){#gate{--AR:.8208;--SY:.623;--img:url(images/gate-door-wide-invite.webp);--W:max(var(--G),calc(100svh * .8208 * .97))}}
 .gate-art{position:relative;width:var(--G);height:100svh}
 .doors{position:absolute;inset:0;display:flex;perspective:1500px;perspective-origin:50% 45%}
 .door{flex:1;background:#f8eacf var(--img) no-repeat;background-size:var(--W) auto;backface-visibility:hidden;transition:transform 1.9s var(--door),filter 1.9s}
@@ -248,10 +261,13 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
   <svg id="hills" viewBox="0 0 500 150" preserveAspectRatio="none"><path d="M0 150 V80 C60 40 120 90 190 70 S330 30 400 70 S470 60 500 50 V150Z" fill="#8a6a3a" opacity=".28"/><path d="M0 150 V105 C80 80 150 120 240 100 S400 80 500 105 V150Z" fill="#6b4a2b" opacity=".35"/></svg>
   <div id="bgcradle"><div class="hero-cradle"><img src="images/cradle-swing.webp" alt=""></div></div>
   <div id="bgscene2"><img src="images/scene2.webp" alt=""></div>
+  <div id="birds" aria-hidden="true"></div>
   <div id="petals"></div>
 </div>
 
 <main id="main">
+  <audio id="song" src="background_song.mp4" loop preload="auto"></audio>
+  <button type="button" id="mute" aria-label="Mute music"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
   <section class="slide" id="top">
     <div class="txt">
       <p class="mantra caps rv" style="margin-bottom:34px">|| Om Ganeshaya Namaha ||</p>
@@ -265,6 +281,7 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
 
   <section class="slide bdslide">
     <div class="txt">
+      <img class="ganesha rv" style="--i:0" src="images/ganesha-lotus.webp" alt="Lord Ganesha" width="480" height="633">
       <p class="blessing rv" style="--i:1">Join us as we celebrate two blessings under one roof: a name for the newest member of our family, and a milestone for its eldest.</p>
       <h2 class="formal display goldtxt rv" style="--i:2">Smt. Indrabai</h2>
       <div class="rule rv" style="--i:3"><span></span><i></i><span></span></div>
@@ -301,7 +318,7 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
         <h2 class="display goldtxt" style="font-size:2rem">Awaiting your presence</h2>
         <div class="rule"><span></span><i></i><span></span></div>
         <ul class="family caps">
-          <li>Latha &amp; Venkatsubramaniam</li>
+          <li>Latha &amp; Venkatasubramaniam</li>
           <li>Geethanjali &amp; Eashwar</li>
           <li>Aadvik</li>
         </ul>
@@ -389,16 +406,37 @@ main{position:relative;z-index:2;width:var(--cw);margin:0 auto;overflow-x:clip}
       if(Math.abs(dy)<40||root.classList.contains('locked')||lock)return;var dir=dy>0?1:-1;if(native(dir))return;go(idx+dir)},{passive:true});
     addEventListener('keydown',function(e){var d={ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1}[e.key];if(d)step(d,e)});
     addEventListener('resize',function(){idx=nearest()});
+    /* after any scroll settles (scrollbar drag, trackpad drift), rest exactly on a screen */
+    var st,touching=false;
+    addEventListener('touchstart',function(){touching=true},{passive:true});
+    addEventListener('touchend',function(){touching=false},{passive:true});
+    addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){
+      if(lock||touching||root.classList.contains('locked'))return;
+      var k=nearest(),c=sl[k];if(c.offsetHeight>innerHeight+2)return;
+      if(Math.abs(scrollY-c.offsetTop)>2)go(k)},220)},{passive:true});
   })();
 
   /* gate */
   var gate=$('gate');
   $('seal').addEventListener('click',function(){
     gate.classList.add('open'); root.classList.remove('locked');
+    var song=$('song'),mb=$('mute');song.volume=.6;var pr=song.play();if(pr&&pr.catch)pr.catch(function(){});
+    mb.classList.add('on');
     setTimeout(function(){gate.classList.add('gone')},reduce?0:2000);
   });
+  (function(){var song=$('song'),mb=$('mute');
+    mb.addEventListener('click',function(){var off=!song.muted;song.muted=off;mb.classList.toggle('off',off);
+      mb.setAttribute('aria-label',off?'Unmute music':'Mute music');if(!off&&song.paused)song.play().catch(function(){})});
+    document.addEventListener('visibilitychange',function(){if(!mb.classList.contains('on'))return;
+      if(document.hidden)song.pause();else if(!song.muted)song.play().catch(function(){})})})();
   $('to-top').addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
 
+  /* flock of birds */
+  (function(){var b=$('birds'),pos=[[8,0],[14,14],[3,22],[19,30],[11,38],[6,48],[16,56],[22,8]];
+    pos.forEach(function(q,i){var d=document.createElement('div');d.className='bird';
+      d.style.top=q[0]+'%';d.style.animationDuration=(15+i%3*2)+'s';d.style.animationDelay=(-q[1]*.45)+'s';
+      d.style.zoom=(.8+i%3*.3);var up='M30 17C25 9 15 4 1 5C12 9 21 14 30 19C39 14 48 9 59 5C45 4 35 9 30 17Z',mid='M30 17C24 14 14 13 2 17C13 17 22 20 30 20C38 20 47 17 58 17C46 13 36 14 30 17Z',dn='M30 17C25 22 16 27 5 29C15 25 22 23 30 21C38 23 45 25 55 29C44 27 35 22 30 17Z',dur=(.55+i%3*.12)+'s';
+      d.innerHTML='<svg viewBox="0 0 60 32" width="40" height="20"><path fill="#4a3220"><animate attributeName="d" dur="'+dur+'" repeatCount="indefinite" values="'+up+';'+mid+';'+dn+';'+mid+';'+up+'"/></path><ellipse cx="30" cy="18" rx="4.2" ry="2.1" fill="#3a2616"/><path d="M33 17.5l4-1l-3.5 2.2z" fill="#3a2616"/><path d="M26 18.5l-7 2.5l7 .5z" fill="#3a2616"/></svg>';b.appendChild(d)})})();
   /* countdown to 24 Jan 2027, 10:30 IST */
   var target=new Date('2027-01-24T10:30:00+05:30').getTime();
   function pad(n){return String(n).padStart(2,'0')}
